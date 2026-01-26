@@ -35,8 +35,8 @@ export default defineConfig({
     /* Screenshot */
     screenshot: 'on',
 
-    /* Action timeout - 60 seconds */
-    actionTimeout: 60000,
+    /* Action timeout - 15 seconds */
+    actionTimeout: 15000,
 
     locale: 'en-GB',
 
@@ -48,8 +48,8 @@ export default defineConfig({
     }
   },
 
-  /* Global timeout for each test - 60 seconds */
-  timeout: 60000,
+  /* Global timeout for each test - 40 seconds */
+  timeout: 40000,
 
   /* Configure projects for major browsers */
   projects: [

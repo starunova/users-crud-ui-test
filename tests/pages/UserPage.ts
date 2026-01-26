@@ -32,6 +32,18 @@ export class UserPage {
         return this.page.locator(`//*//table/tbody//*[contains(text(),'${user.name}')]/../td[5]/*[contains(text(),'edit')]`);
     }
 
+    getUserGender(user: User) {
+        return this.page.locator(`//*//table/tbody//*[contains(text(),'${user.name}')]/../td[1]`);
+    }
+
+    getUserProfession(user: User) {
+        return this.page.locator(`//*//table/tbody//*[contains(text(),'${user.name}')]/../td[4]`);
+    }
+
+    getUserDateOfBirth(user: User) {
+        return this.page.locator(`//*//table/tbody//*[contains(text(),'${user.name}')]/../td[3]`);
+    }
+
     async navigateTo() {
         await this.page.goto('/');
     }
@@ -73,6 +85,20 @@ export class UserPage {
 
     async findRecordByName(user: User) {
         await this.page.locator('tr', { hasText: user.name }).isVisible();
+    }
+
+    async readRecordData(user: User) {
+        console.log(await this.page.locator('tr', { hasText: user.name }).allTextContents());
+        if (user.gender) {
+            await expect(this.getUserGender(user)).toHaveText(user.gender);
+        }
+        if (user.profession) {
+            await expect(this.getUserProfession(user)).toHaveText(user.profession);
+        }
+        if (user.dateOfBirth) {
+            await expect(this.getUserDateOfBirth(user)).toHaveText(user.dateOfBirth);
+        }
+        return this.page.locator('tr', { hasText: user.name }).allTextContents();
     }
 
     async validateRecordIsNotPresent(user: User) {
