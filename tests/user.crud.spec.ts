@@ -38,6 +38,11 @@ test.describe('User Management CRUD', () => {
           await userPage.findRecordByName(user);
         });
 
+        // test will fail for US Los Angeles because day of DoB is saved incorrectly: -1 day
+        await test.step('Read the user', async () => {
+          await userPage.readRecordData(user);
+        });
+
         await test.step('Update the user', async () => {
           await userPage.editUser(user, updatedUser);
           await userPage.clickUpdateUser();
